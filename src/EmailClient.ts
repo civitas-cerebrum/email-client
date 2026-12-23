@@ -1,5 +1,5 @@
-import { simpleParser, AddressObject } from 'mailparser';
 import { createLogger } from './logger.js';
+import { parseMail } from './parseMail.js';
 import * as nodemailer from 'nodemailer';
 import { ImapFlow } from 'imapflow';
 import * as path from 'path';
@@ -598,24 +598,7 @@ export class EmailClient {
 
     /** Parses raw IMAP source strings into a `ReceivedEmail` object and saves HTML to disk. */
     private async parseMessage(msg: any, downloadDir?: string): Promise<ReceivedEmail> {
-        const parsed = await simpleParser(msg.source);
-
-        const extractEmails = (field: AddressObject | AddressObject[] | undefined): string => {
-            if (!field) return '';
-            const items = Array.isArray(field) ? field : [field];
-            return items
-                .flatMap(item => item.value || [])
-                .map(addr => addr.address)
-                .filter((addr): addr is string => !!addr)
-                .join(', ');
-        };
-
-        const htmlBody = parsed.html || '';
-        const textBody = parsed.text || '';
-        const subject = parsed.subject || '';
-        const date = parsed.date || new Date();
-        const from = extractEmails(parsed.from);
-        const to = extractEmails(parsed.to);
+        const { subject, from, to, date = new Date(), html: htmlBody, text: textBody } = await parseMail(msg.source);
 
         const outputDir = downloadDir ?? path.join(os.tmpdir(), 'pw-emails');
         if (!fs.existsSync(outputDir)) {

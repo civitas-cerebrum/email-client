@@ -1,0 +1,873 @@
+[
+ {
+  "name": "plain",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\nyour code is 123456\r\n\r\nBye\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\nyour code is 123456\n\nBye\n"
+  }
+ },
+ {
+  "name": "plain without last line break",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nHello",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello"
+  }
+ },
+ {
+  "name": "plain, trailing blank lines",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nHello\r\n\r\n\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello\n\n\n"
+  }
+ },
+ {
+  "name": "empty body",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "no content type",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nX-A: b\r\n\r\njust text\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "just text\n"
+  }
+ },
+ {
+  "name": "html",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "html with last line break",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\n",
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "layout html",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>",
+   "text": "[https://x.example/l.png]\n\n\nRESET YOUR PASSWORD\n\nHi Ann,\n\nWe received a request to reset the password of your account at Shiftbase. Click\nthe button below to choose a new one. This link is valid for 24 hours.\n\nReset password\n[https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2]\n\nIf you didn't ask for this, ignore this mail.\n\n--------------------------------------------------------------------------------\n\n> quoted line\n\n  code\n   kept\n\n‌…"
+  }
+ },
+ {
+  "name": "layout html qp",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<html><body style=3D\"margin:0\"><table width=3D\"100%\"><tbody><tr><td al=\r\nign=3D\"center\"><table width=3D\"600\"><tr><td><img src=3D\"https://x.exam=\r\nple/l.png\" width=3D\"120\"></td></tr><tr><td style=3D\"padding:20px\"><h2>=\r\nReset your password</h2><p>Hi Ann,</p><p>We received a request to rese=\r\nt the password of your account at Shiftbase. Click the button below to=\r\n choose a new one. This link is valid for 24 hours.</p><table><tr><td>=\r\n<a href=3D\"https://app.example/reset?token=3Da1b2a1b2a1b2a1b2a1b2a1b2a=\r\n1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b=\r\n2\">Reset&nbsp;password</a></td></tr></table><p style=3D\"color:#888\">If=\r\n you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quo=\r\nted <i>line</i></blockquote><pre>  code=0A   kept</pre></td></tr></tab=\r\nle></td></tr></tbody></table><div style=3D\"display:none\">&zwnj;&hellip=\r\n;</div></body></html>",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>",
+   "text": "[https://x.example/l.png]\n\n\nRESET YOUR PASSWORD\n\nHi Ann,\n\nWe received a request to reset the password of your account at Shiftbase. Click\nthe button below to choose a new one. This link is valid for 24 hours.\n\nReset password\n[https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2]\n\nIf you didn't ask for this, ignore this mail.\n\n--------------------------------------------------------------------------------\n\n> quoted line\n\n  code\n   kept\n\n‌…"
+  }
+ },
+ {
+  "name": "layout html base64",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPGh0bWw+PGJvZHkgc3R5bGU9Im1hcmdpbjowIj48dGFibGUgd2lkdGg9IjEwMCUiPjx0Ym9keT48\r\ndHI+PHRkIGFsaWduPSJjZW50ZXIiPjx0YWJsZSB3aWR0aD0iNjAwIj48dHI+PHRkPjxpbWcgc3Jj\r\nPSJodHRwczovL3guZXhhbXBsZS9sLnBuZyIgd2lkdGg9IjEyMCI+PC90ZD48L3RyPjx0cj48dGQg\r\nc3R5bGU9InBhZGRpbmc6MjBweCI+PGgyPlJlc2V0IHlvdXIgcGFzc3dvcmQ8L2gyPjxwPkhpIEFu\r\nbiw8L3A+PHA+V2UgcmVjZWl2ZWQgYSByZXF1ZXN0IHRvIHJlc2V0IHRoZSBwYXNzd29yZCBvZiB5\r\nb3VyIGFjY291bnQgYXQgU2hpZnRiYXNlLiBDbGljayB0aGUgYnV0dG9uIGJlbG93IHRvIGNob29z\r\nZSBhIG5ldyBvbmUuIFRoaXMgbGluayBpcyB2YWxpZCBmb3IgMjQgaG91cnMuPC9wPjx0YWJsZT48\r\ndHI+PHRkPjxhIGhyZWY9Imh0dHBzOi8vYXBwLmV4YW1wbGUvcmVzZXQ/dG9rZW49YTFiMmExYjJh\r\nMWIyYTFiMmExYjJhMWIyYTFiMmExYjJhMWIyYTFiMmExYjJhMWIyYTFiMmExYjJhMWIyYTFiMmEx\r\nYjJhMWIyYTFiMmExYjJhMWIyYTFiMmExYjJhMWIyIj5SZXNldCZuYnNwO3Bhc3N3b3JkPC9hPjwv\r\ndGQ+PC90cj48L3RhYmxlPjxwIHN0eWxlPSJjb2xvcjojODg4Ij5JZiB5b3UgZGlkbiYjMzk7dCBh\r\nc2sgZm9yIHRoaXMsIGlnbm9yZSB0aGlzIG1haWwuPC9wPjxocj48YmxvY2txdW90ZT5xdW90ZWQg\r\nPGk+bGluZTwvaT48L2Jsb2NrcXVvdGU+PHByZT4gIGNvZGUKICAga2VwdDwvcHJlPjwvdGQ+PC90\r\ncj48L3RhYmxlPjwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+PGRpdiBzdHlsZT0iZGlzcGxheTpu\r\nb25lIj4menduajsmaGVsbGlwOzwvZGl2PjwvYm9keT48L2h0bWw+",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>",
+   "text": "[https://x.example/l.png]\n\n\nRESET YOUR PASSWORD\n\nHi Ann,\n\nWe received a request to reset the password of your account at Shiftbase. Click\nthe button below to choose a new one. This link is valid for 24 hours.\n\nReset password\n[https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2]\n\nIf you didn't ask for this, ignore this mail.\n\n--------------------------------------------------------------------------------\n\n> quoted line\n\n  code\n   kept\n\n‌…"
+  }
+ },
+ {
+  "name": "alternative",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--b--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "alternative, blank text",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\n\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--b--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "\n"
+  },
+  "now": {
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "mixed(alternative, pdf)",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--b--\r\n\r\n--m\r\nContent-Type: application/pdf; name=\"a.pdf\"\r\nContent-Disposition: attachment; filename=\"a.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjQK\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "mixed(related(alternative, png), pdf)",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: multipart/related; boundary=\"r\"\r\n\r\n--r\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--b--\r\n\r\n--r\r\nContent-Type: image/png\r\nContent-ID: <logo>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw0KGgo=\r\n--r--\r\n\r\n--m\r\nContent-Type: application/pdf; name=\"a.pdf\"\r\nContent-Disposition: attachment; filename=\"a.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjQK\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "alternative(text, related(html, png))",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: multipart/related; boundary=\"r\"\r\n\r\n--r\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--r\r\nContent-Type: image/png\r\nContent-ID: <logo>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw0KGgo=\r\n--r--\r\n\r\n--b--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "related html png",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related; boundary=\"r\"\r\n\r\n--r\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--r\r\nContent-Type: image/png\r\nContent-ID: <logo>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw0KGgo=\r\n--r--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"Logo\"></body></html>",
+   "text": ""
+  },
+  "now": {
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "html and pdf",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--m\r\nContent-Type: application/pdf; name=\"a.pdf\"\r\nContent-Disposition: attachment; filename=\"a.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjQK\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": ""
+  },
+  "now": {
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "only pdf",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: application/pdf; name=\"a.pdf\"\r\nContent-Disposition: attachment; filename=\"a.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjQK\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "two texts",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--m\r\nContent-Type: text/plain\r\n\r\nFooter\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456\nFooter"
+  }
+ },
+ {
+  "name": "html, then text",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--m\r\nContent-Type: text/plain\r\n\r\nList footer <x>\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html><br/>\n<p>List footer &lt;x&gt;</p>",
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]\nList footer <x>"
+  },
+  "now": {
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\n<div>List footer &#x3C;x&#x3E;</div>",
+   "text": " Welcome Ann \n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\n (https://shop.example/confirm?t=1&u=2) Confirm\n\n * One * Two * a * b \n\nTotal\n\n€ 5\n\nList footer <x>"
+  }
+ },
+ {
+  "name": "two htmls",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--m\r\nContent-Type: text/html\r\n\r\n<p>second</p>\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html><br/>\n<p>second</p>",
+   "text": ""
+  },
+  "now": {
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\n<p>second</p>",
+   "text": "WELCOME ANN\n\nYour code is 123456.\nIt ends in 10 minutes & is secret.\n\nConfirm [https://shop.example/confirm?t=1&u=2]\n\n * One\n * Two\n   1. a\n   2. b\n\nTotal€ 5\n\nLogo [cid:logo]"
+  }
+ },
+ {
+  "name": "latin1 qp",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: =?iso-8859-1?Q?Caf=E9?=\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=iso-8859-1\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\nCaf=E9 =\r\ncr=E8me\r\n",
+  "mailparser": {
+   "subject": "Café",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Café crème\n"
+  }
+ },
+ {
+  "name": "latin1 html",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=ISO-8859-1\r\n\r\n<p>Größe für 5£</p>\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<p>Größe für 5£</p>\n",
+   "text": "Größe für 5£"
+  }
+ },
+ {
+  "name": "windows-1252",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=windows-1252\r\nContent-Transfer-Encoding: base64\r\n\r\nk0hplCCANQ==",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "“Hi” €5"
+  }
+ },
+ {
+  "name": "windows-1252 html",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=windows-1252\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<p>=80 5 =96 it=92s</p>\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<p>€ 5 – it’s</p>\n",
+   "text": "€ 5 – it’s"
+  }
+ },
+ {
+  "name": "iso-8859-15",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=iso-8859-15\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n=A4 5\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "€ 5\n"
+  }
+ },
+ {
+  "name": "shift_jis",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=shift_jis\r\nContent-Transfer-Encoding: base64\r\n\r\nk/qWew==",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "日本"
+  }
+ },
+ {
+  "name": "utf-8 without charset",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nGrÃ¶Ãe\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Größe\n"
+  }
+ },
+ {
+  "name": "unknown charset",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=x-nope\r\n\r\nhello\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "hello\n"
+  }
+ },
+ {
+  "name": "broken base64",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\nContent-Transfer-Encoding: base64\r\n\r\nSGVsbG8*!!gd29ybGQ",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello world"
+  }
+ },
+ {
+  "name": "broken qp",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\na =ZZ b = c\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "a =ZZ b = c\n"
+  }
+ },
+ {
+  "name": "emoji subject",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: =?UTF-8?B?8J+OiSBQYXJ0eQ==?= =?UTF-8?Q?_t=C3=B6night?=\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nx\r\n",
+  "mailparser": {
+   "subject": "🎉 Party tönight",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "x\n"
+  }
+ },
+ {
+  "name": "no closing boundary",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\n",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "wrong boundary",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"nope\"\r\n\r\n--other\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--other--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "no boundary parameter",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed\r\n\r\nsome text\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": ""
+  },
+  "now": {
+   "text": "some text\n"
+  }
+ },
+ {
+  "name": "no date, no subject",
+  "source": "From: a@x.example\r\nTo: b@x.example\r\nContent-Type: text/plain\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "bad date",
+  "source": "From: a@x.example\r\nTo: b@x.example\r\nDate: bad date\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "two to headers",
+  "source": "From: a@x.example\r\nTo: b@x.example\r\nTo: c@x.example\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example",
+   "to": "b@x.example, c@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "two from headers",
+  "source": "From: a@x.example\r\nFrom: z@x.example\r\nTo: b@x.example\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "group",
+  "source": "From: a@x.example\r\nTo: Team: c@x.example, d@x.example;,\r\n \"E, F\" <e@x.example>\r\nSubject: folded\r\n subject\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "folded subject",
+   "from": "a@x.example",
+   "to": "e@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "bare name from",
+  "source": "From: Mailer Daemon\r\nTo: b@x.example\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "",
+   "to": "b@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "two addresses in from",
+  "source": "From: a@x.example, b@x.example\r\nTo: b@x.example\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example, b@x.example",
+   "to": "b@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "header junk",
+  "source": "From: a@x.example\r\nthis is no header\r\nTo: b@x.example\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "only headers",
+  "source": "From: a@x.example\r\nTo: b@x.example\r\nSubject: s\r\nDate: 1 Jan 2026 00:00:00 GMT\r\n",
+  "mailparser": {
+   "subject": "s",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1767225600000,
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "empty mail",
+  "source": "",
+  "mailparser": {
+   "subject": "",
+   "from": "",
+   "to": "",
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "just garbage",
+  "source": "\u0000\u0001Ã¿ garbage",
+  "mailparser": {
+   "subject": "",
+   "from": "",
+   "to": "",
+   "html": "",
+   "text": ""
+  }
+ },
+ {
+  "name": "lf line ends",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\nTo: Ann <ann@test.example>, bob@test.example\nSubject: Your code\nDate: Mon, 21 Dec 2026 10:15:30 +0100\nMIME-Version: 1.0\nContent-Type: multipart/alternative; boundary=\"b\"\n\n--b\nContent-Type: text/plain; charset=utf-8\n\nHello Ann,\ncode 123456\n--b\nContent-Type: text/html; charset=utf-8\n\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\n--b--\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "format flowed",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8; format=flowed\r\n\r\nThis is a long \r\nline that flows.\r\nNew one.\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "This is a long line that flows.\nNew one."
+  },
+  "now": {
+   "text": "This is a long line that flows.\nNew one.\n"
+  }
+ },
+ {
+  "name": "format flowed delsp",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; format=flowed; delsp=yes\r\n\r\nlong \r\nword\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "longword"
+  },
+  "now": {
+   "text": "longword\n"
+  }
+ },
+ {
+  "name": "forwarded inline",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--m\r\nContent-Type: message/rfc822\r\n\r\nFrom: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Inner\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\ninner text\r\n\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "forwarded attachment",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--m\r\nContent-Type: message/rfc822\r\nContent-Disposition: attachment\r\n\r\nFrom: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Inner\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\ninner text\r\n\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "bounce",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/report; report-type=delivery-status; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain\r\n\r\nFailed\r\n--m\r\nContent-Type: message/delivery-status\r\n\r\nFinal-Recipient: rfc822; x@y\r\nStatus: 5.1.1\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Failed\nFinal-Recipient: rfc822; x@y\nStatus: 5.1.1"
+  }
+ },
+ {
+  "name": "invite",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>\r\n--b\r\nContent-Type: text/calendar; method=REQUEST\r\n\r\nBEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n--b--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "<!DOCTYPE html><html><head><style>p{color:red}</style><title>T</title></head><body><h1>Welcome Ann</h1><p>Your code is <b>123456</b>.<br>It ends in 10 minutes &amp; is secret.</p><p><a href=\"https://shop.example/confirm?t=1&amp;u=2\">Confirm</a></p><ul><li>One</li><li>Two<ol><li>a</li><li>b</li></ol></li></ul><table><tr><td>Total</td><td>&euro; 5</td></tr></table><img src=\"cid:logo\" alt=\"Logo\"></body></html>",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "text attachment",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--m\r\nContent-Type: text/plain\r\nContent-Disposition: attachment; filename=\"n.txt\"\r\n\r\nattached\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "html attachment",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--m\r\nContent-Type: text/html\r\nContent-Disposition: attachment; filename=\"n.html\"\r\n\r\n<p>attached</p>\r\n--m--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "nested 5",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"n4\"\r\n\r\n--n4\r\nContent-Type: multipart/mixed; boundary=\"n3\"\r\n\r\n--n3\r\nContent-Type: multipart/mixed; boundary=\"n2\"\r\n\r\n--n2\r\nContent-Type: multipart/mixed; boundary=\"n1\"\r\n\r\n--n1\r\nContent-Type: multipart/mixed; boundary=\"n0\"\r\n\r\n--n0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--n0--\r\n\r\n--n1--\r\n\r\n--n2--\r\n\r\n--n3--\r\n\r\n--n4--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "nested 100",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"n99\"\r\n\r\n--n99\r\nContent-Type: multipart/mixed; boundary=\"n98\"\r\n\r\n--n98\r\nContent-Type: multipart/mixed; boundary=\"n97\"\r\n\r\n--n97\r\nContent-Type: multipart/mixed; boundary=\"n96\"\r\n\r\n--n96\r\nContent-Type: multipart/mixed; boundary=\"n95\"\r\n\r\n--n95\r\nContent-Type: multipart/mixed; boundary=\"n94\"\r\n\r\n--n94\r\nContent-Type: multipart/mixed; boundary=\"n93\"\r\n\r\n--n93\r\nContent-Type: multipart/mixed; boundary=\"n92\"\r\n\r\n--n92\r\nContent-Type: multipart/mixed; boundary=\"n91\"\r\n\r\n--n91\r\nContent-Type: multipart/mixed; boundary=\"n90\"\r\n\r\n--n90\r\nContent-Type: multipart/mixed; boundary=\"n89\"\r\n\r\n--n89\r\nContent-Type: multipart/mixed; boundary=\"n88\"\r\n\r\n--n88\r\nContent-Type: multipart/mixed; boundary=\"n87\"\r\n\r\n--n87\r\nContent-Type: multipart/mixed; boundary=\"n86\"\r\n\r\n--n86\r\nContent-Type: multipart/mixed; boundary=\"n85\"\r\n\r\n--n85\r\nContent-Type: multipart/mixed; boundary=\"n84\"\r\n\r\n--n84\r\nContent-Type: multipart/mixed; boundary=\"n83\"\r\n\r\n--n83\r\nContent-Type: multipart/mixed; boundary=\"n82\"\r\n\r\n--n82\r\nContent-Type: multipart/mixed; boundary=\"n81\"\r\n\r\n--n81\r\nContent-Type: multipart/mixed; boundary=\"n80\"\r\n\r\n--n80\r\nContent-Type: multipart/mixed; boundary=\"n79\"\r\n\r\n--n79\r\nContent-Type: multipart/mixed; boundary=\"n78\"\r\n\r\n--n78\r\nContent-Type: multipart/mixed; boundary=\"n77\"\r\n\r\n--n77\r\nContent-Type: multipart/mixed; boundary=\"n76\"\r\n\r\n--n76\r\nContent-Type: multipart/mixed; boundary=\"n75\"\r\n\r\n--n75\r\nContent-Type: multipart/mixed; boundary=\"n74\"\r\n\r\n--n74\r\nContent-Type: multipart/mixed; boundary=\"n73\"\r\n\r\n--n73\r\nContent-Type: multipart/mixed; boundary=\"n72\"\r\n\r\n--n72\r\nContent-Type: multipart/mixed; boundary=\"n71\"\r\n\r\n--n71\r\nContent-Type: multipart/mixed; boundary=\"n70\"\r\n\r\n--n70\r\nContent-Type: multipart/mixed; boundary=\"n69\"\r\n\r\n--n69\r\nContent-Type: multipart/mixed; boundary=\"n68\"\r\n\r\n--n68\r\nContent-Type: multipart/mixed; boundary=\"n67\"\r\n\r\n--n67\r\nContent-Type: multipart/mixed; boundary=\"n66\"\r\n\r\n--n66\r\nContent-Type: multipart/mixed; boundary=\"n65\"\r\n\r\n--n65\r\nContent-Type: multipart/mixed; boundary=\"n64\"\r\n\r\n--n64\r\nContent-Type: multipart/mixed; boundary=\"n63\"\r\n\r\n--n63\r\nContent-Type: multipart/mixed; boundary=\"n62\"\r\n\r\n--n62\r\nContent-Type: multipart/mixed; boundary=\"n61\"\r\n\r\n--n61\r\nContent-Type: multipart/mixed; boundary=\"n60\"\r\n\r\n--n60\r\nContent-Type: multipart/mixed; boundary=\"n59\"\r\n\r\n--n59\r\nContent-Type: multipart/mixed; boundary=\"n58\"\r\n\r\n--n58\r\nContent-Type: multipart/mixed; boundary=\"n57\"\r\n\r\n--n57\r\nContent-Type: multipart/mixed; boundary=\"n56\"\r\n\r\n--n56\r\nContent-Type: multipart/mixed; boundary=\"n55\"\r\n\r\n--n55\r\nContent-Type: multipart/mixed; boundary=\"n54\"\r\n\r\n--n54\r\nContent-Type: multipart/mixed; boundary=\"n53\"\r\n\r\n--n53\r\nContent-Type: multipart/mixed; boundary=\"n52\"\r\n\r\n--n52\r\nContent-Type: multipart/mixed; boundary=\"n51\"\r\n\r\n--n51\r\nContent-Type: multipart/mixed; boundary=\"n50\"\r\n\r\n--n50\r\nContent-Type: multipart/mixed; boundary=\"n49\"\r\n\r\n--n49\r\nContent-Type: multipart/mixed; boundary=\"n48\"\r\n\r\n--n48\r\nContent-Type: multipart/mixed; boundary=\"n47\"\r\n\r\n--n47\r\nContent-Type: multipart/mixed; boundary=\"n46\"\r\n\r\n--n46\r\nContent-Type: multipart/mixed; boundary=\"n45\"\r\n\r\n--n45\r\nContent-Type: multipart/mixed; boundary=\"n44\"\r\n\r\n--n44\r\nContent-Type: multipart/mixed; boundary=\"n43\"\r\n\r\n--n43\r\nContent-Type: multipart/mixed; boundary=\"n42\"\r\n\r\n--n42\r\nContent-Type: multipart/mixed; boundary=\"n41\"\r\n\r\n--n41\r\nContent-Type: multipart/mixed; boundary=\"n40\"\r\n\r\n--n40\r\nContent-Type: multipart/mixed; boundary=\"n39\"\r\n\r\n--n39\r\nContent-Type: multipart/mixed; boundary=\"n38\"\r\n\r\n--n38\r\nContent-Type: multipart/mixed; boundary=\"n37\"\r\n\r\n--n37\r\nContent-Type: multipart/mixed; boundary=\"n36\"\r\n\r\n--n36\r\nContent-Type: multipart/mixed; boundary=\"n35\"\r\n\r\n--n35\r\nContent-Type: multipart/mixed; boundary=\"n34\"\r\n\r\n--n34\r\nContent-Type: multipart/mixed; boundary=\"n33\"\r\n\r\n--n33\r\nContent-Type: multipart/mixed; boundary=\"n32\"\r\n\r\n--n32\r\nContent-Type: multipart/mixed; boundary=\"n31\"\r\n\r\n--n31\r\nContent-Type: multipart/mixed; boundary=\"n30\"\r\n\r\n--n30\r\nContent-Type: multipart/mixed; boundary=\"n29\"\r\n\r\n--n29\r\nContent-Type: multipart/mixed; boundary=\"n28\"\r\n\r\n--n28\r\nContent-Type: multipart/mixed; boundary=\"n27\"\r\n\r\n--n27\r\nContent-Type: multipart/mixed; boundary=\"n26\"\r\n\r\n--n26\r\nContent-Type: multipart/mixed; boundary=\"n25\"\r\n\r\n--n25\r\nContent-Type: multipart/mixed; boundary=\"n24\"\r\n\r\n--n24\r\nContent-Type: multipart/mixed; boundary=\"n23\"\r\n\r\n--n23\r\nContent-Type: multipart/mixed; boundary=\"n22\"\r\n\r\n--n22\r\nContent-Type: multipart/mixed; boundary=\"n21\"\r\n\r\n--n21\r\nContent-Type: multipart/mixed; boundary=\"n20\"\r\n\r\n--n20\r\nContent-Type: multipart/mixed; boundary=\"n19\"\r\n\r\n--n19\r\nContent-Type: multipart/mixed; boundary=\"n18\"\r\n\r\n--n18\r\nContent-Type: multipart/mixed; boundary=\"n17\"\r\n\r\n--n17\r\nContent-Type: multipart/mixed; boundary=\"n16\"\r\n\r\n--n16\r\nContent-Type: multipart/mixed; boundary=\"n15\"\r\n\r\n--n15\r\nContent-Type: multipart/mixed; boundary=\"n14\"\r\n\r\n--n14\r\nContent-Type: multipart/mixed; boundary=\"n13\"\r\n\r\n--n13\r\nContent-Type: multipart/mixed; boundary=\"n12\"\r\n\r\n--n12\r\nContent-Type: multipart/mixed; boundary=\"n11\"\r\n\r\n--n11\r\nContent-Type: multipart/mixed; boundary=\"n10\"\r\n\r\n--n10\r\nContent-Type: multipart/mixed; boundary=\"n9\"\r\n\r\n--n9\r\nContent-Type: multipart/mixed; boundary=\"n8\"\r\n\r\n--n8\r\nContent-Type: multipart/mixed; boundary=\"n7\"\r\n\r\n--n7\r\nContent-Type: multipart/mixed; boundary=\"n6\"\r\n\r\n--n6\r\nContent-Type: multipart/mixed; boundary=\"n5\"\r\n\r\n--n5\r\nContent-Type: multipart/mixed; boundary=\"n4\"\r\n\r\n--n4\r\nContent-Type: multipart/mixed; boundary=\"n3\"\r\n\r\n--n3\r\nContent-Type: multipart/mixed; boundary=\"n2\"\r\n\r\n--n2\r\nContent-Type: multipart/mixed; boundary=\"n1\"\r\n\r\n--n1\r\nContent-Type: multipart/mixed; boundary=\"n0\"\r\n\r\n--n0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello Ann,\r\ncode 123456\r\n--n0--\r\n\r\n--n1--\r\n\r\n--n2--\r\n\r\n--n3--\r\n\r\n--n4--\r\n\r\n--n5--\r\n\r\n--n6--\r\n\r\n--n7--\r\n\r\n--n8--\r\n\r\n--n9--\r\n\r\n--n10--\r\n\r\n--n11--\r\n\r\n--n12--\r\n\r\n--n13--\r\n\r\n--n14--\r\n\r\n--n15--\r\n\r\n--n16--\r\n\r\n--n17--\r\n\r\n--n18--\r\n\r\n--n19--\r\n\r\n--n20--\r\n\r\n--n21--\r\n\r\n--n22--\r\n\r\n--n23--\r\n\r\n--n24--\r\n\r\n--n25--\r\n\r\n--n26--\r\n\r\n--n27--\r\n\r\n--n28--\r\n\r\n--n29--\r\n\r\n--n30--\r\n\r\n--n31--\r\n\r\n--n32--\r\n\r\n--n33--\r\n\r\n--n34--\r\n\r\n--n35--\r\n\r\n--n36--\r\n\r\n--n37--\r\n\r\n--n38--\r\n\r\n--n39--\r\n\r\n--n40--\r\n\r\n--n41--\r\n\r\n--n42--\r\n\r\n--n43--\r\n\r\n--n44--\r\n\r\n--n45--\r\n\r\n--n46--\r\n\r\n--n47--\r\n\r\n--n48--\r\n\r\n--n49--\r\n\r\n--n50--\r\n\r\n--n51--\r\n\r\n--n52--\r\n\r\n--n53--\r\n\r\n--n54--\r\n\r\n--n55--\r\n\r\n--n56--\r\n\r\n--n57--\r\n\r\n--n58--\r\n\r\n--n59--\r\n\r\n--n60--\r\n\r\n--n61--\r\n\r\n--n62--\r\n\r\n--n63--\r\n\r\n--n64--\r\n\r\n--n65--\r\n\r\n--n66--\r\n\r\n--n67--\r\n\r\n--n68--\r\n\r\n--n69--\r\n\r\n--n70--\r\n\r\n--n71--\r\n\r\n--n72--\r\n\r\n--n73--\r\n\r\n--n74--\r\n\r\n--n75--\r\n\r\n--n76--\r\n\r\n--n77--\r\n\r\n--n78--\r\n\r\n--n79--\r\n\r\n--n80--\r\n\r\n--n81--\r\n\r\n--n82--\r\n\r\n--n83--\r\n\r\n--n84--\r\n\r\n--n85--\r\n\r\n--n86--\r\n\r\n--n87--\r\n\r\n--n88--\r\n\r\n--n89--\r\n\r\n--n90--\r\n\r\n--n91--\r\n\r\n--n92--\r\n\r\n--n93--\r\n\r\n--n94--\r\n\r\n--n95--\r\n\r\n--n96--\r\n\r\n--n97--\r\n\r\n--n98--\r\n\r\n--n99--\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "Hello Ann,\ncode 123456"
+  }
+ },
+ {
+  "name": "mbox line",
+  "source": "From a@x Mon Dec 21 10:00:00 2026\r\nFrom: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "latin1 header",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Größe\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "Gr��e",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "hi\n"
+  },
+  "now": {
+   "subject": "Größe"
+  }
+ },
+ {
+  "name": "utf-8 header",
+  "source": "From: \"Shop, Inc.\" <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: GrÃ¶Ãe â\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "Größe ✓",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "encoded name",
+  "source": "From: =?UTF-8?Q?Gr=C3=B6=C3=9Fe?= <no-reply@shop.example>\r\nTo: Ann <ann@test.example>, bob@test.example\r\nSubject: Your code\r\nDate: Mon, 21 Dec 2026 10:15:30 +0100\r\nMIME-Version: 1.0\r\nContent-Type: text/plain\r\n\r\nhi\r\n",
+  "mailparser": {
+   "subject": "Your code",
+   "from": "no-reply@shop.example",
+   "to": "ann@test.example, bob@test.example",
+   "date": 1797844530000,
+   "html": "",
+   "text": "hi\n"
+  }
+ },
+ {
+  "name": "sent text",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <f96c5b84-b405-a0f9-c566-c35ed8d08d49@x.example>\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nYour one-time code is: 847291\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "",
+   "text": "Your one-time code is: 847291\n"
+  }
+ },
+ {
+  "name": "sent html",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <5da0923d-fa16-7ba3-40c8-afd110e82003@x.example>\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<h1 style=\"color: blue;\">Welcome to Civitas!</h1>\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<h1 style=\"color: blue;\">Welcome to Civitas!</h1>\n",
+   "text": "WELCOME TO CIVITAS!"
+  }
+ },
+ {
+  "name": "sent invoice",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <13cdad00-b5d5-42a8-4ec2-5c0fb8e3a32d@x.example>\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<div><h2>Invoice #1</h2><p>Amount: <strong>$100</strong></p></div>\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<div><h2>Invoice #1</h2><p>Amount: <strong>$100</strong></p></div>\n",
+   "text": "INVOICE #1\n\nAmount: $100"
+  }
+ },
+ {
+  "name": "sent layout",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <9b7c9d07-7f4c-b43f-ac7f-ebeb8696e36c@x.example>\r\nContent-Transfer-Encoding: quoted-printable\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<html><body style=3D\"margin:0\"><table width=3D\"100%\"><tbody><tr><td =\r\nalign=3D\"center\"><table width=3D\"600\"><tr><td><img src=3D\"https://x.=\r\nexample/l.png\" width=3D\"120\"></td></tr><tr><td style=3D\"padding:20px\"><h2>R=\r\neset your password</h2><p>Hi Ann,</p><p>We received a request to reset the =\r\npassword of your account at Shiftbase. Click the button below to choose a =\r\nnew one. This link is valid for 24 hours.</p><table><tr><td><a =\r\nhref=3D\"https://app.example/reset?token=3Da1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a=\r\n1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp=\r\n;password</a></td></tr></table><p style=3D\"color:#888\">If you didn&#39;t =\r\nask for this, ignore this mail.</p><hr><blockquote>quoted =\r\n<i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></t=\r\nr></tbody></table><div style=3D\"display:none\">&zwnj;&hellip;</div></body></=\r\nhtml>\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>\n",
+   "text": "[https://x.example/l.png]\n\n\nRESET YOUR PASSWORD\n\nHi Ann,\n\nWe received a request to reset the password of your account at Shiftbase. Click\nthe button below to choose a new one. This link is valid for 24 hours.\n\nReset password\n[https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2]\n\nIf you didn't ask for this, ignore this mail.\n\n--------------------------------------------------------------------------------\n\n> quoted line\n\n  code\n   kept\n\n‌…"
+  }
+ },
+ {
+  "name": "sent both",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <7608ebd6-f402-c6ae-3cec-0960953e8b4e@x.example>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n boundary=\"--_NmP-25119032d219dba5-Part_1\"\r\n\r\n----_NmP-25119032d219dba5-Part_1\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\nplain\nversion\r\n----_NmP-25119032d219dba5-Part_1\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<html><body style=3D\"margin:0\"><table width=3D\"100%\"><tbody><tr><td =\r\nalign=3D\"center\"><table width=3D\"600\"><tr><td><img src=3D\"https://x.=\r\nexample/l.png\" width=3D\"120\"></td></tr><tr><td style=3D\"padding:20px\"><h2>R=\r\neset your password</h2><p>Hi Ann,</p><p>We received a request to reset the =\r\npassword of your account at Shiftbase. Click the button below to choose a =\r\nnew one. This link is valid for 24 hours.</p><table><tr><td><a =\r\nhref=3D\"https://app.example/reset?token=3Da1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a=\r\n1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp=\r\n;password</a></td></tr></table><p style=3D\"color:#888\">If you didn&#39;t =\r\nask for this, ignore this mail.</p><hr><blockquote>quoted =\r\n<i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></t=\r\nr></tbody></table><div style=3D\"display:none\">&zwnj;&hellip;</div></body></=\r\nhtml>\r\n----_NmP-25119032d219dba5-Part_1--\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<html><body style=\"margin:0\"><table width=\"100%\"><tbody><tr><td align=\"center\"><table width=\"600\"><tr><td><img src=\"https://x.example/l.png\" width=\"120\"></td></tr><tr><td style=\"padding:20px\"><h2>Reset your password</h2><p>Hi Ann,</p><p>We received a request to reset the password of your account at Shiftbase. Click the button below to choose a new one. This link is valid for 24 hours.</p><table><tr><td><a href=\"https://app.example/reset?token=a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2\">Reset&nbsp;password</a></td></tr></table><p style=\"color:#888\">If you didn&#39;t ask for this, ignore this mail.</p><hr><blockquote>quoted <i>line</i></blockquote><pre>  code\n   kept</pre></td></tr></table></td></tr></tbody></table><div style=\"display:none\">&zwnj;&hellip;</div></body></html>",
+   "text": "plain\nversion"
+  }
+ },
+ {
+  "name": "sent unicode",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: =?UTF-8?B?R3LDtsOfZSDinJMg5pel5pysIPCfjok=?=\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <e0c1827b-f4d4-db9a-bb20-68feec1b39fb@x.example>\r\nContent-Transfer-Encoding: base64\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\nPHA+R3LDtsOfZSDinJMg5pel5pysIPCfjok8L3A+\r\n",
+  "mailparser": {
+   "subject": "Größe ✓ 日本 🎉",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<p>Größe ✓ 日本 🎉</p>",
+   "text": "Größe ✓ 日本 🎉"
+  }
+ },
+ {
+  "name": "sent long line",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <7d595d0a-977a-c9fd-c1aa-933ea7c7fab6@x.example>\r\nContent-Transfer-Encoding: quoted-printable\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word word word word word word =\r\nword word word word word word word word word word=20\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "",
+   "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \n"
+  }
+ },
+ {
+  "name": "sent with file",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <6bf0b5ba-19b0-163d-b86b-fe5db949087c@x.example>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"--_NmP-92805730e588ed47-Part_1\"\r\n\r\n----_NmP-92805730e588ed47-Part_1\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\n<p>From file</p>\n<p>Loaded from disk</p>\n\r\n----_NmP-92805730e588ed47-Part_1\r\nContent-Type: application/pdf; name=a.pdf\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=a.pdf\r\n\r\neA==\r\n----_NmP-92805730e588ed47-Part_1--\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<p>From file</p>\n<p>Loaded from disk</p>\n",
+   "text": ""
+  },
+  "now": {
+   "text": "From file\n\nLoaded from disk"
+  }
+ },
+ {
+  "name": "sent inline image",
+  "source": "From: Test <a@x.example>\r\nTo: b@x.example\r\nSubject: Subject\r\nDate: Mon, 21 Sep 2026 14:13:20 +0000\r\nMessage-ID: <a48c9641-4d6f-dfd0-1c7e-c0747a803679@x.example>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related; type=\"text/html\";\r\n boundary=\"--_NmP-c61f1f4bb00e32f3-Part_1\"\r\n\r\n----_NmP-c61f1f4bb00e32f3-Part_1\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\n<p>Hi <img src=\"cid:logo\"></p>\r\n----_NmP-c61f1f4bb00e32f3-Part_1\r\nContent-Type: image/png; name=l.png\r\nContent-ID: <logo>\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: inline; filename=l.png\r\n\r\ncG5n\r\n----_NmP-c61f1f4bb00e32f3-Part_1--\r\n",
+  "mailparser": {
+   "subject": "Subject",
+   "from": "a@x.example",
+   "to": "b@x.example",
+   "date": 1790000000000,
+   "html": "<p>Hi <img src=\"data:image/png;base64,cG5n\"></p>",
+   "text": ""
+  },
+  "now": {
+   "text": "Hi [cid:logo]"
+  }
+ }
+]
