@@ -13,6 +13,7 @@
     }
   },
   "scripts": {
+    "test:hooks": "node --test .claude/hooks/release-guard.test.mjs",
     "clean": "rm -rf dist",
     "build": "npm run clean && tsc",
     "test": "vitest run tests/mime-parsing.spec.ts tests/unit-tests.spec.ts tests/run-isolation.spec.ts",

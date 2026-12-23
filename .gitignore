@@ -4,6 +4,8 @@ playwright-report/
 test-results/
 test-coverage-report.txt
 .env
-/.claude
+/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
 *.md
 docs
