@@ -6,7 +6,8 @@ import { EmailClient } from '../src/EmailClient';
 
 type Fields = { subject: string; from: string; to: string; date?: number; html: string; text: string };
 /**
- * Raw mails with what version 0.0.10 made of them (mailparser 3.14.1, html-to-text 10.0.1, nodemailer 10.3.1).
+ * Raw mails with what version 0.0.10 made of them (mailparser 3.14.1, html-to-text 10.0.1), with nodemailer
+ * 10.6.11, which reads the addresses. With 10.3.1 five malformed senders had an address; CHANGELOG.md names them.
  * A mail without a `date` has none it can read; the client gives it the current time.
  */
 const RECORDED: { name: string; source: string; mail: Fields }[] = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'mails.json'), 'utf8'));

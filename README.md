@@ -357,4 +357,4 @@ With Claude Code, a contributor-only hook (`.claude/hooks/release-guard.mjs`) as
 
 ## License
 
-MIT. `mailparser` is MIT too; its licence is in `src/mailparser/LICENSE` and ships in `dist/mailparser`.
+MIT. `mailparser` is MIT too; its licence is in `src/mailparser/LICENSE` and ships in `dist/mailparser`. `src/htmlToText.ts` follows the layout of `html-to-text` and the implied end tags of `htmlparser2`, both MIT.

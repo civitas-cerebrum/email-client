@@ -84,6 +84,15 @@ describe('the text of an HTML mail', () => {
         expect(text).toContain('deep');
         expect(text).toContain('after');
         // The end tag of an element below the limit does not close the same element above it.
-        expect(htmlToText(`<ul><li>a${'<b>'.repeat(1100)}<li></li> z`)).toBe(' * a z');
+        expect(htmlToText(`<ul><li>a${'<b>'.repeat(1100)}<li></li> z`)).toBe('a z');
+        // Lists and quotes lose their marks there, and an item still has its own line.
+        const deep = '<b>'.repeat(1100);
+        expect(htmlToText(`<ul><li>a</li><li>b</li></ul><blockquote>c</blockquote>${deep}`)).toBe('a\nb\n\nc');
+        expect(htmlToText(`${'<ul><li>'.repeat(30)}<ul><li>code 1</li> <li>code 2</li></ul>`)).toMatch(/code 1\n +code 2$/);
+    });
+
+    test('lists nested without end give a text of about the size of the mail', () => {
+        const html = '<ul><li>a'.repeat(100_000);
+        expect(htmlToText(html).length).toBeLessThan(html.length);
     });
 });

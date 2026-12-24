@@ -10,9 +10,14 @@ import { decodeHTML, decodeHTMLAttribute } from 'entities';
 // converted in time proportional to its size; tests/html-to-text.spec.ts holds that.
 
 const WIDTH = 80;
-/** Elements below this depth keep their text but no layout of their own; no real mail comes near it. */
+/** HTML nested deeper had no text before, and no real mail comes near it. It is read again, down to FLAT_DEPTH. */
 const MAX_DEPTH = 1000;
-/** Lists and quotes below this depth are laid out as plain blocks: each level prefixes every line again. */
+/** Elements below this depth keep their text but no layout of their own. Far fewer levels, so it needs little stack. */
+const FLAT_DEPTH = 200;
+/**
+ * Lists and quotes below this depth are laid out as plain blocks: each level prefixes every line again.
+ * In HTML deeper than MAX_DEPTH every list and quote is.
+ */
 const MAX_PREFIXED_DEPTH = 30;
 /** Longer input is cut, as before. */
 const MAX_LENGTH = 1 << 24;
@@ -83,12 +88,14 @@ function readAttributes(html: string, at: number): { attributes: Record<string, 
     }
 }
 
-function parse(html: string): Node[] {
+/** The elements of a page. Below `maxDepth` nothing opens an element; with `isStrict` such a page gives undefined. */
+function parse(html: string, maxDepth: number, isStrict: boolean): Node[] | undefined {
+    let isTooDeep = false;
     const root: Element = { name: '', attributes: {}, children: [] };
     const open: Element[] = [root];
     /** How many elements of a name are open, so an end tag without a start is seen at once. */
     const count = new Map<string, number>();
-    /** Start tags below MAX_DEPTH, which opened nothing; their end tags must not close anything either. */
+    /** Start tags below `maxDepth`, which opened nothing; their end tags must not close anything either. */
     const flat = new Map<string, number>();
     const add = (counts: Map<string, number>, name: string, by: number) => counts.set(name, (counts.get(name) ?? 0) + by);
     const top = () => open[open.length - 1]!;
@@ -106,7 +113,10 @@ function parse(html: string): Node[] {
         const element: Element = { name, attributes, children: [] };
         top().children.push(element);
         if (VOID.has(name)) return;
-        if (open.length > MAX_DEPTH) return void add(flat, name, 1);
+        if (open.length > maxDepth) {
+            isTooDeep = true;
+            return void add(flat, name, 1);
+        }
         open.push(element);
         add(count, name, 1);
         // `/>` means something in XML only: `<div/>` opens a div.
@@ -123,6 +133,7 @@ function parse(html: string): Node[] {
 
     let i = 0;
     while (i < html.length) {
+        if (isTooDeep && isStrict) return undefined;
         const tag = html.indexOf('<', i);
         if (tag === -1) {
             text(decodeHTML(html.slice(i)));
@@ -181,7 +192,7 @@ function parse(html: string): Node[] {
         i = close + 1;
         end(name);
     }
-    return root.children;
+    return isTooDeep && isStrict ? undefined : root.children;
 }
 
 /** The `<body>` elements, or everything when there is none. */
@@ -336,6 +347,8 @@ class Writer {
     private words = 0;
     private prefixed = 0;
 
+    constructor(private readonly maxPrefixed: number) {}
+
     write(nodes: Node[]): string {
         this.nodes(nodes, '');
         return this.block.finish();
@@ -398,10 +411,14 @@ class Writer {
             }
             case 'ul':
             case 'ol':
-                if (this.prefixed < MAX_PREFIXED_DEPTH) return this.list(element, parent === 'li');
+                if (this.prefixed < this.maxPrefixed) return this.list(element, parent === 'li');
+                return this.inBlock(1, 1, 0, false, content);
+            case 'li':
+                // An item of a list without marks still has its own line.
+                if (this.prefixed < this.maxPrefixed || (parent !== 'ul' && parent !== 'ol')) return content();
                 return this.inBlock(1, 1, 0, false, content);
             case 'blockquote':
-                if (this.prefixed >= MAX_PREFIXED_DEPTH) return this.inBlock(2, 2, 0, false, content);
+                if (this.prefixed >= this.maxPrefixed) return this.inBlock(2, 2, 0, false, content);
                 this.prefixed++;
                 this.inBlock(2, 2, 2, false, content, text => `> ${trimLineBreaks(text).replace(/\n/g, '\n> ')}`);
                 this.prefixed--;
@@ -442,5 +459,8 @@ class Writer {
 
 /** The readable text of an HTML document or fragment. */
 export function htmlToText(html: string): string {
-    return new Writer().write(bodyOf(parse(html.slice(0, MAX_LENGTH))));
+    const page = html.slice(0, MAX_LENGTH);
+    const nodes = parse(page, MAX_DEPTH, true);
+    if (nodes) return new Writer(MAX_PREFIXED_DEPTH).write(bodyOf(nodes));
+    return new Writer(0).write(bodyOf(parse(page, FLAT_DEPTH, false)!));
 }
