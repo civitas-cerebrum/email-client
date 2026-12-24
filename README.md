@@ -20,6 +20,8 @@ A highly robust, zero-dependency SMTP/IMAP email client built specifically for E
 npm install @civitas-cerebrum/email-client
 ```
 
+Node.js 20.19 or later.
+
 -----
 
 ## Quick Start
