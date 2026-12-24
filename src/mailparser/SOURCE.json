@@ -1,0 +1,36 @@
+{
+  "package": "mailparser",
+  "version": "3.15.9",
+  "integrity": "sha512-XbzTSwignX8vTfWoRLMxpTAwyMzM8Sr+cwhfYnXyvCcj6Qi6Snbm7Qu7OA74qE7CksxFLkT/5e9GjoDlXzu14Q==",
+  "dependencies": {
+    "he": "1.2.0",
+    "tlds": "1.261.0",
+    "libmime": "5.6.5",
+    "linkify-it": "6.1.2",
+    "nodemailer": "11.1.0",
+    "htmlparser2": "10.1.0",
+    "punycode.js": "2.3.1",
+    "html-to-text": "10.0.1",
+    "@zone-eu/mailsplit": "5.4.32"
+  },
+  "files": {
+    "address-header.d.ts": "08d8b998de474faf43da0786dc2102203e750ace191078e1ab2ef9d18d872d87",
+    "address-header.js": "71c4c202d6340fb154ec5fb5ba62a5459ad7118268db898398089045d2abe499",
+    "index.d.ts": "dca24cfb1cd6eff9bf19595bd02053c3f1bd2e8ac797a2d77195c186ad52ce1b",
+    "index.js": "ccb29d94747db27dbb16a1e598db0ed03f4e82b4d6ef2225dfab242e41eddeed",
+    "list-header.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "list-header.js": "324574e1c4058e12bd73795684df8ef9eb431655eeb5986a2df2bbeeeeff05b7",
+    "mail-parser.d.ts": "c887f555be8a14e296c89b61f6e267e0cdc5ab0eb38b2207a87d9a976086e311",
+    "mail-parser.js": "82cc5d0f3ce4e33a8d2b4f1704f6e281f4d70eab60083028edc89a1af14de7b7",
+    "otp-token.d.ts": "b3ff5104c403b1eb275285503ff82aa519557bf3306f7c1692e2b07e9ebf322c",
+    "otp-token.js": "ec126f1831ef7a0609cda3c01977c276692968533e3252f6161268d5bfa91943",
+    "simple-parser.d.ts": "cc8a5ea0b23e1e44c14f64777384364fd8347de7defb75bee6edf7ef0531f35d",
+    "simple-parser.js": "130a665e91f8755b2916c094dd05beb37a055ebe31f1a1d611d44ac3c55ae577",
+    "stream-hash.d.ts": "930800e4fd1a2c02fcf8755f97f59f1ac7894c432aa0f75d88369a0377cb3402",
+    "stream-hash.js": "9c9010640e6c5c3e16e968121ea3be94935bd7e0a2a975a2d22c5abf829a44af",
+    "tlds.cjs": "983d817692675017559ecbe8f8d8be92d5ee03356a6bbd26d6f42e1197bee36d",
+    "types.d.ts": "04d87ba3aebdfcd15b2740dd2d358e144b05314f091d17527b417848c9ccc953",
+    "types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "LICENSE": "4f1ac0e65b58ac085331698c7a1c01857ee00af203adce645bb0f47f4ae32b87"
+  }
+}
