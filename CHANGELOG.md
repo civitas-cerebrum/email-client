@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-24)
+
+No findings in `npm audit` any more, and the API is the same. `^0.0.10` never picks up this version: set the range to `^0.1.0`.
+
+**Check before you update:**
+
+- Node.js 20.19 or later is required.
+- The `text` of a mail that has only HTML is now made by this package instead of `html-to-text`. The layout is the same for well-formed HTML; a test that compares the `text` of broken or very deeply nested HTML can see a difference.
+- A few malformed senders have no address, and many usual ones have theirs back. Both lists are below.
 
 ### Security
 
-- **`npm audit` is clean for everyone who installs this package.** `mailparser` brings `html-to-text`, `htmlparser2` and a `domutils` with open advisories (GHSA-42h4-gpjh-8xhf and five others), and no version of it accepts a fixed one. This package now holds a copy of `mailparser` 3.15.9 (MIT, `dist/mailparser/LICENSE`) without those two, and turns HTML into text itself. The packages `mailparser` uses otherwise are ordinary dependencies, in the versions it names.
+- **`npm audit` is clean for everyone who installs this package.** `mailparser`, which 0.0.10 depends on, brings `html-to-text`, `htmlparser2` and a `domutils` with open advisories (GHSA-42h4-gpjh-8xhf and five others), and no version of it accepts a fixed one. This package now holds a copy of `mailparser` 3.15.9 (MIT, `dist/mailparser/LICENSE`) without those two, and turns HTML into text itself. The packages `mailparser` uses otherwise are ordinary dependencies, in the versions it names.
 - **`npm audit` can't see the copy.** An advisory on `mailparser` itself won't show up in your project. A weekly check in this repository looks for one and fails. A fix in `mailparser`, or in a package it uses, now reaches you only with a new version of this package.
 
 ### Changed
@@ -25,7 +33,7 @@
   - `a@b@c.example`
   - `=?utf-8?Q?Shop_<x@y.example>?= <no-reply@shop.example>`
 - The time to turn HTML into text grows with its size only. It grew with the square of the nesting depth. Lists and quotes nested up to 30 deep around many lines still cost much memory, as before.
-- Node.js 20.19 or later is required (`engines`).
+- `engines` names Node.js 20.19 or later. `package.json` named no version before.
 
 ### Removed
 
