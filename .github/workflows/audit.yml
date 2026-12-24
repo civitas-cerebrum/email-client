@@ -25,6 +25,21 @@ env:
   FIX_BRANCH: chore/auto-audit-fix
 
 jobs:
+  # `npm audit` can't see src/mailparser, because it is a copy. This job looks at
+  # what npm audit would: an advisory on that version fails, a newer version is a
+  # warning only. It also compares the copy with the published package.
+  mailparser:
+    name: The copy of mailparser
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/mailparser.mjs check
+
   audit:
     runs-on: ubuntu-latest
 

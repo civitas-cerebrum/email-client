@@ -1,4 +1,5 @@
-import { simpleParser, AddressObject } from 'mailparser';
+import simpleParser from './mailparser/simple-parser.js';
+import type { AddressObject } from './mailparser/types.js';
 import { createLogger } from './logger.js';
 import * as nodemailer from 'nodemailer';
 import { ImapFlow } from 'imapflow';

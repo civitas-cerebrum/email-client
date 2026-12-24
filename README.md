@@ -353,6 +353,8 @@ npm run test
 
 With Claude Code, a contributor-only hook (`.claude/hooks/release-guard.mjs`) asks before anything is released. It only loads when Claude Code is started in the repository's root folder, not in a subfolder.
 
+`src/mailparser` is a copy of [mailparser](https://github.com/nodemailer/mailparser) without `html-to-text` and `htmlparser2`, whose `domutils` has open advisories. Never edit it: `scripts/mailparser.mjs` holds the few edits, and a test fails on any other difference. A weekly check warns about a new version and fails on an advisory. To take over a version, run `node scripts/mailparser.mjs update <version>` and put the dependency versions it prints into `package.json`. Leave `nodemailer` at 10: version 11 finds no address in `Shop @ Home <a@x.example>`.
+
 ## License
 
-MIT
+MIT. `mailparser` is MIT too; its licence is in `src/mailparser/LICENSE` and ships in `dist/mailparser`.
